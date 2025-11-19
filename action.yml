@@ -1,0 +1,53 @@
+name: "Terraform Orchestrator"
+author: "JT Engineering, LLC"
+description: "Generic Terraform orchestration: init, workspace, and plan/apply/destroy in a given directory."
+
+inputs:
+  working-directory:
+    description: "Directory containing Terraform configuration (relative to repo root)."
+    required: false
+    default: "."
+  var-file:
+    description: "Path to a .tfvars file relative to working-directory."
+    required: false
+    default: ""
+  workspace:
+    description: "Terraform workspace name (e.g. dev, prod)."
+    required: false
+    default: "default"
+  command:
+    description: "Terraform command: plan, plan-apply, or destroy."
+    required: false
+    default: "plan-apply"
+  terraform-version:
+    description: "Terraform version to install."
+    required: false
+    default: "1.7.5"
+  extra-args:
+    description: "Additional args for plan/destroy (e.g. -lock-timeout=60s)."
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: ${{ inputs.terraform-version }}
+
+    - name: Run Terraform orchestrator
+      shell: bash
+      env:
+        INPUT_WORKING_DIR: ${{ inputs.working-directory }}
+        INPUT_VAR_FILE: ${{ inputs.var-file }}
+        INPUT_WORKSPACE: ${{ inputs.workspace }}
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_EXTRA_ARGS: ${{ inputs.extra-args }}
+      run: |
+        chmod +x "${GITHUB_ACTION_PATH}/entrypoint.sh"
+        "${GITHUB_ACTION_PATH}/entrypoint.sh"
+
+branding:
+  icon: "cloud"
+  color: "blue"
