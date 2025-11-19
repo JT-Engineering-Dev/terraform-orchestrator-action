@@ -27,6 +27,10 @@ inputs:
     description: "Additional args for plan/destroy (e.g. -lock-timeout=60s)."
     required: false
     default: ""
+  backend-config-file:
+    description: "Optional backend config file passed to terraform init (relative to working-directory)."
+    required: false
+    default: ""
 
 runs:
   using: "composite"
@@ -44,6 +48,7 @@ runs:
         INPUT_WORKSPACE: ${{ inputs.workspace }}
         INPUT_COMMAND: ${{ inputs.command }}
         INPUT_EXTRA_ARGS: ${{ inputs.extra-args }}
+        INPUT_BACKEND_CONFIG_FILE: ${{ inputs.backend-config-file }}
       run: |
         chmod +x "${GITHUB_ACTION_PATH}/entrypoint.sh"
         "${GITHUB_ACTION_PATH}/entrypoint.sh"

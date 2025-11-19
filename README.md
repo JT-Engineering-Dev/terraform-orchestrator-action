@@ -18,6 +18,7 @@ Reusable GitHub Action that runs Terraform in a given directory:
 - `command` – `plan`, `plan-apply`, or `destroy` (default: `plan-apply`)
 - `terraform-version` – Terraform version (default: `1.7.5`)
 - `extra-args` – extra flags for plan/destroy (optional)
+- `backend-config-file` – path (relative to working-directory) passed to `terraform init -backend-config=...`
 
 ## Example
 
@@ -29,4 +30,3 @@ Reusable GitHub Action that runs Terraform in a given directory:
     workspace: dev
     var-file: environments/dev.tfvars
     command: plan-apply
-

@@ -8,6 +8,7 @@ VAR_FILE="${INPUT_VAR_FILE:-}"
 WORKSPACE="${INPUT_WORKSPACE:-default}"
 COMMAND="${INPUT_COMMAND:-plan-apply}"
 EXTRA_ARGS="${INPUT_EXTRA_ARGS:-}"
+BACKEND_CONFIG_FILE="${INPUT_BACKEND_CONFIG_FILE:-}"
 
 echo "  - working directory: ${WORKING_DIR}"
 echo "  - workspace: ${WORKSPACE}"
@@ -18,11 +19,23 @@ fi
 if [[ -n "${EXTRA_ARGS}" ]]; then
   echo "  - extra-args: ${EXTRA_ARGS}"
 fi
+if [[ -n "${BACKEND_CONFIG_FILE}" ]]; then
+  echo "  - backend-config: ${BACKEND_CONFIG_FILE}"
+fi
 
 cd "${WORKING_DIR}"
 
-echo "📦 terraform init"
-terraform init
+INIT_ARGS=()
+if [[ -n "${BACKEND_CONFIG_FILE}" ]]; then
+  if [[ -f "${BACKEND_CONFIG_FILE}" ]]; then
+    INIT_ARGS+=("-backend-config=${BACKEND_CONFIG_FILE}")
+  else
+    echo "::warning::Backend config file '${BACKEND_CONFIG_FILE}' not found. Falling back to default terraform init."
+  fi
+fi
+
+echo "📦 terraform init ${INIT_ARGS[*]}"
+terraform init "${INIT_ARGS[@]}"
 
 echo "📁 selecting/creating workspace: ${WORKSPACE}"
 if terraform workspace list | grep -q " ${WORKSPACE}\$"; then
