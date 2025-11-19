@@ -29,15 +29,4 @@ Reusable GitHub Action that runs Terraform in a given directory:
     workspace: dev
     var-file: environments/dev.tfvars
     command: plan-apply
-    
-### 5. Commit and push (and tag so you can consume it)
 
-From `terraform-orchestrator-action` root:
-
-```bash
-git add action.yml entrypoint.sh README.md
-git commit -m "Initial Terraform Orchestrator Action"
-git push origin main
-
-git tag v0.1.0
-git push origin v0.1.0
