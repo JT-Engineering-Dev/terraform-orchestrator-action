@@ -1,6 +1,6 @@
-# Terraform Orchestrator Action
+# JT Terraform Engine
 
-Reusable GitHub Action that runs Terraform in a given directory:
+JT Engineering's shared GitHub Action for running Terraform end-to-end. Drop it into any repo to eliminate boilerplate plan/apply scripts:
 
 - Installs Terraform
 - Runs `terraform init`
@@ -24,7 +24,7 @@ Reusable GitHub Action that runs Terraform in a given directory:
 
 ```yaml
 - name: Terraform dev
-  uses: JT-Engineering-Dev/terraform-orchestrator-action@v0.1.0
+  uses: JT-Engineering-Dev/terraform-engine@v1
   with:
     working-directory: terraform
     workspace: dev

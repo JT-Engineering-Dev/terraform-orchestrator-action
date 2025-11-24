@@ -1,6 +1,6 @@
-name: "Terraform Orchestrator"
+name: "JT Terraform Engine"
 author: "JT Engineering, LLC"
-description: "Generic Terraform orchestration: init, workspace, and plan/apply/destroy in a given directory."
+description: "JT Engineering's shared Terraform runner: init, workspace, and plan/apply/destroy."
 
 inputs:
   working-directory:
@@ -54,5 +54,5 @@ runs:
         "${GITHUB_ACTION_PATH}/entrypoint.sh"
 
 branding:
-  icon: "cloud"
-  color: "blue"
+  icon: "zap"
+  color: "purple"
